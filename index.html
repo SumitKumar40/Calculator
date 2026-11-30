@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calculator that prints your history on a paper tape.">
+  <title>Calculator</title>
+
+  <!-- Apply the saved theme before the first paint so the page doesn't flash. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('calculator-theme'); } catch (e) {}
+      if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load in the background, so the page works straight away without them. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..600&family=Red+Hat+Mono:wght@400..600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>Calculator</h1>
+      <button class="text-button" id="theme-toggle" type="button">Dark mode</button>
+    </header>
+
+    <main class="desk">
+      <section class="machine" aria-label="Calculator">
+        <div class="window">
+          <div class="trace" id="trace"></div>
+          <div class="readout" id="readout" tabindex="0" aria-label="Current calculation">0</div>
+          <div class="visually-hidden" id="announcer" role="status"></div>
+        </div>
+
+        <div class="keys" id="keys">
+          <button class="key key-util" type="button" data-key="clear" aria-label="Clear all">AC</button>
+          <button class="key key-util" type="button" data-key="back" aria-label="Delete last entry">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5H20v13H8.5L3 12zM11.5 9.5l5 5M16.5 9.5l-5 5"/></svg>
+          </button>
+          <button class="key key-util" type="button" data-key="(" aria-label="Open bracket">(</button>
+          <button class="key key-util" type="button" data-key=")" aria-label="Close bracket">)</button>
+
+          <button class="key" type="button" data-key="7">7</button>
+          <button class="key" type="button" data-key="8">8</button>
+          <button class="key" type="button" data-key="9">9</button>
+          <button class="key key-op" type="button" data-key="/" aria-label="Divide">÷</button>
+
+          <button class="key" type="button" data-key="4">4</button>
+          <button class="key" type="button" data-key="5">5</button>
+          <button class="key" type="button" data-key="6">6</button>
+          <button class="key key-op" type="button" data-key="*" aria-label="Multiply">×</button>
+
+          <button class="key" type="button" data-key="1">1</button>
+          <button class="key" type="button" data-key="2">2</button>
+          <button class="key" type="button" data-key="3">3</button>
+          <button class="key key-op" type="button" data-key="-" aria-label="Subtract">−</button>
+
+          <button class="key" type="button" data-key="0">0</button>
+          <button class="key" type="button" data-key="." aria-label="Decimal point">.</button>
+          <button class="key" type="button" data-key="%" aria-label="Percent">%</button>
+          <button class="key key-op" type="button" data-key="+" aria-label="Add">+</button>
+
+          <button class="key" type="button" data-key="sign" aria-label="Change sign">±</button>
+          <button class="key key-equals" type="button" data-key="=" aria-label="Equals">=</button>
+        </div>
+      </section>
+
+      <section class="printer" aria-labelledby="tape-title">
+        <div class="printer-head">
+          <h2 id="tape-title">Paper tape</h2>
+          <button class="text-button" id="tear" type="button" hidden>Clear tape</button>
+        </div>
+        <div class="slot" aria-hidden="true"></div>
+        <div class="paper" id="paper">
+          <p class="paper-empty" id="paper-empty">Your calculations print here. Select one to use its answer again.</p>
+          <ol class="entries" id="entries"></ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
